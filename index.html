@@ -335,7 +335,7 @@ function goodOf(s){
   if(s.t==="dot"){
     var W=PL[s.w];
     if(s.zero!==undefined){
-      var zs=s.zeros.slice().reverse(),t="Заняли 1 "+PL[s.i].acc+" — это 10 "+PL[zs[0]].gen+".";
+      var zs=s.zeros.slice().reverse(),t="Верно! Заняли 1 "+PL[s.i].acc+" — это 10 "+PL[zs[0]].gen+".";
       zs.forEach(function(z,k){t+=" 1 "+PL[z].acc+" отдали "+PL[z-1].dat+(k<zs.length-1?", "+PL[z].loc+" осталось 9.":" — над ними пишем 10, а "+PL[z].loc+" осталось 9.");});
       return t;
     }
@@ -348,7 +348,12 @@ function helpOf(s,n){
   if(s.t==="carry")return "Запоминаем 1 "+PL[s.i].acc+" — набери 1.";
   if(s.t==="dot")return "Сначала займи: нажми на мигающую клетку над "+PL[s.i].ins+" или на кнопку «•».";
   if(s.fin)return "Набери 1.";
-  var e=expr(s);
+  var e=expr(s),P=PL[s.i];
+  if(!/[+−]/.test(e)){   /* в разряде только одно число — считать нечего, подсказываем, что переписать */
+    if(n>=2)return "Подсказка: пиши "+s.v+".";
+    if(S.op==="+")return cap(P.nom)+" есть только в "+(s.hasX?"первом":"втором")+" числе — перепиши эту цифру.";
+    return "Во втором числе "+P.gen+" нет — запиши, сколько "+P.gen+" осталось"+(s.zero?": было 0, стало 10, 1 отдали.":s.lent?": было "+s.orig+", 1 заняли.":" в первом числе.");
+  }
   if(S.op!=="+"&&s.got!==undefined&&n<2)return "Посчитай ещё раз: в дуге 10 и "+s.got+" — это "+s.e+". "+e+" = ?";
   if(n>=2)return "Подсказка: "+(e.match(/[+−]/)?e+" = "+(S.op==="+"?s.s:s.v)+", ":"")+"пиши "+s.v+".";
   if(S.op==="+"&&s.s>=10)return "Посчитай ещё раз: "+e+" = ? Если получилось 10 или больше, под чертой пишем только единицы.";
