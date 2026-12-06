@@ -88,24 +88,38 @@ p{margin:0}
 #next.on{display:block}
 
 /* settings */
-#side{position:absolute;left:1064px;top:126px;width:496px;background:var(--soft);border:3px solid var(--line);border-radius:26px;padding:10px 18px 14px;
-  display:flex;flex-direction:column;gap:5px}
+#side{position:absolute;left:1064px;top:126px;width:496px;background:var(--soft);border:3px solid var(--line);border-radius:26px;padding:8px 18px 12px;
+  display:flex;flex-direction:column;gap:4px}
 .sl{font-size:20px;font-weight:800;color:var(--mut)}
 .seg{display:flex;border-radius:16px;overflow:hidden;border:3px solid var(--line);margin-bottom:3px}
-.seg button{flex:1;height:48px;font-size:20px;font-weight:800;background:#E3E8FB;color:var(--mut);padding:0 6px}
+.seg button{flex:1;height:40px;font-size:20px;font-weight:800;background:#E3E8FB;color:var(--mut);padding:0 6px}
 .seg button+button{border-left:3px solid var(--line)}
 .seg button.on{background:var(--band);color:#3A2A00}
 .seg button[hidden]{display:none}
 .brow{display:flex;gap:12px;margin-top:4px}
-.brow button{flex:1;height:54px;border-radius:20px;font-size:22px;font-weight:900}
+.brow button{flex:1;height:50px;border-radius:20px;font-size:22px;font-weight:900}
 #newB{background:var(--band);color:#3A2A00;box-shadow:0 5px 0 #B88A00}
 #ownB{background:#8B6BFF;color:#fff;box-shadow:0 5px 0 #4C2FC0}
 .brow button:active{transform:translateY(3px);box-shadow:none}
 
+/* авторская эмблема */
+#brand{position:absolute;left:1064px;top:461px;width:496px;height:102px;background:#fff;border:3px solid var(--line);border-radius:26px;
+  padding:5px 16px 5px 10px;display:flex;align-items:center;gap:14px;box-shadow:0 5px 0 #DDE3F7}
+#brand>svg{width:82px;height:82px;flex:none}
+#brand .bt{display:flex;flex-direction:column;min-width:0;line-height:1.1}
+#brand .b1{font-family:"Rubik",var(--font);font-weight:900;font-size:16px;letter-spacing:2px;color:var(--title)}
+#brand .b2{font-family:"Propisi",cursive;font-size:28px;line-height:1.05;color:var(--ink)}
+#brand .b3{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font-size:20px;font-weight:800;color:#1689D0;text-decoration:none;border-radius:10px;padding:1px 4px 1px 0;-webkit-tap-highlight-color:transparent}
+#brand .b3:hover{text-decoration:underline}
+#brand .b3:focus-visible{outline:4px solid var(--band);outline-offset:2px}
+#brand .b3 svg{width:22px;height:22px;flex:none}
+#brand .b4{font-size:14px;font-weight:700;color:var(--mut)}
+@media print{#brand .b3 svg{display:none}}
+
 /* keypad: bottom-right corner */
-#pad{position:absolute;right:40px;bottom:24px;width:496px;padding:14px;background:var(--soft);border:3px solid var(--line);border-radius:28px;
-  display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.k{height:70px;border-radius:20px;background:#fff;border:3px solid var(--line);font-size:46px;font-weight:800;color:var(--text);box-shadow:0 6px 0 #C9D3F5;line-height:1}
+#pad{position:absolute;right:40px;bottom:24px;width:496px;padding:12px;background:var(--soft);border:3px solid var(--line);border-radius:28px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.k{height:60px;border-radius:20px;background:#fff;border:3px solid var(--line);font-size:46px;font-weight:800;color:var(--text);box-shadow:0 6px 0 #C9D3F5;line-height:1}
 .k:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 #C9D3F5}
 .k.op{background:#E4DAFF;border-color:#C9B8FF;color:#3B22A8}
 .k.bs{background:#F2477E;border-color:transparent;color:#fff;box-shadow:0 6px 0 #A41D4E;font-size:36px}
@@ -158,6 +172,27 @@ p{margin:0}
     <p class="sl">Переход через</p>
     <div class="seg" id="lvSeg"><button data-v="1" class="on">1 разряд</button><button data-v="2" id="lv2">2 разряда</button><button data-v="3" id="lv3" hidden>3 разряда</button></div>
     <div class="brow"><button id="newB">Новый пример</button><button id="ownB">Свой пример</button></div>
+  </div>
+
+  <div id="brand">
+    <svg viewBox="0 0 300 300" role="img" aria-label="Эмблема автора: тетрадный лист и карандаш">
+<defs><pattern id="brGrid" width="38" height="38" patternUnits="userSpaceOnUse" x="36" y="36"><path d="M38 0H0V38" fill="none" stroke="#C6D6F2" stroke-width="4"/></pattern>
+<clipPath id="brSheet"><rect x="36" y="36" width="228" height="228" rx="30"/></clipPath></defs>
+<rect width="300" height="300" rx="70" fill="#2B1CC4"/>
+<rect x="36" y="36" width="228" height="228" rx="30" fill="#FCFDFF"/>
+<g clip-path="url(#brSheet)"><rect x="36" y="36" width="228" height="228" fill="url(#brGrid)"/>
+<line x1="84" y1="30" x2="84" y2="270" stroke="#E8475A" stroke-width="7" opacity=".85"/></g>
+<g transform="translate(176 176) rotate(-45)">
+<polygon points="0,0 -16,30 16,30" fill="#F3C99B"/><polygon points="0,0 -5,9.5 5,9.5" fill="#1B1460"/>
+<rect x="-16" y="30" width="32" height="92" fill="#FFE14A"/><line x1="0" y1="30" x2="0" y2="122" stroke="#E9C727" stroke-width="4"/>
+<rect x="-16" y="122" width="32" height="11" fill="#C9D3F5"/><rect x="-16" y="133" width="32" height="16" rx="5" fill="#E8475A"/></g>
+</svg>
+    <div class="bt">
+      <p class="b1">АВТОРСКИЙ ТРЕНАЖЁР</p>
+      <p class="b2">авторская разработка учителя</p>
+      <a class="b3" href="https://t.me/dlya_nachalnih_klassov" target="_blank" rel="noopener" title="Открыть Telegram-канал «Для начальных классов»"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2AABEE"/><path fill="#fff" d="M5.4 11.7l11.6-4.5c.5-.2 1 .1.8.9l-2 9.3c-.1.6-.5.8-1 .5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.2-.2 0-.3-.4-.1l-6.9 4.3-3-.9c-.6-.2-.6-.6.1-.9z"/></svg>t.me/dlya_nachalnih_klassov</a>
+      <p class="b4">© 2026 · Все права защищены</p>
+    </div>
   </div>
 
   <div id="pad" aria-label="Клавиатура">
@@ -568,20 +603,7 @@ newExample();
 })();
 </script>
 
-<!-- tg-channel-link -->
-<style id="tg-channel-style">
-#tg-channel{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:2147483647;display:inline-flex;align-items:center;gap:9px;padding:5px 18px 5px 5px;border-radius:999px;background:#fff;border:2px solid #2AABEE;color:#1689D0 !important;font:700 18px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.2px;text-decoration:none !important;box-shadow:0 3px 12px rgba(0,0,0,.18);white-space:nowrap;-webkit-tap-highlight-color:transparent}
-#tg-channel:hover{background:#EAF6FD}
-#tg-channel svg{width:34px;height:34px;flex:none}
-#tg-channel.tg-tr{left:auto;right:10px;top:8px;bottom:auto;transform:none}
-#tg-channel.tg-tl{left:10px;top:6px;bottom:auto;transform:none}
-#tg-channel.tg-sm{font-size:15px;gap:7px;padding:3px 14px 3px 3px}
-#tg-channel.tg-sm svg{width:26px;height:26px}
-@media (max-width:520px){#tg-channel{font-size:15px;gap:7px;padding:4px 14px 4px 4px}#tg-channel svg{width:28px;height:28px}}
-@media print{#tg-channel{display:none}}
-</style>
-<a id="tg-channel" class="" href="https://t.me/dlya_nachalnih_klassov" target="_blank" rel="noopener" title="Telegram-канал «Для начальных классов»"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2AABEE"/><path fill="#fff" d="M5.4 11.7l11.6-4.5c.5-.2 1 .1.8.9l-2 9.3c-.1.6-.5.8-1 .5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.2-.2 0-.3-.4-.1l-6.9 4.3-3-.9c-.6-.2-.6-.6.1-.9z"/></svg><span>t.me/dlya_nachalnih_klassov</span></a>
-<!-- /tg-channel-link -->
+
 
 </body>
 </html>
