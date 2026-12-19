@@ -57,6 +57,10 @@ p{margin:0}
 .cc.tgt{border:4px dashed var(--red);background:#FFF5F6;animation:glow 1.2s infinite}
 .dot{width:22px;height:22px;border-radius:50%;background:var(--ink);margin-top:52px}
 .dot.auto{animation:ink .4s ease-out}
+/* точка между классами (5.801): внизу, на линии клетки; после неё всегда три цифры */
+.cdot{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--ink);pointer-events:none;z-index:2;animation:ink .35s ease-out}
+.cdot.still{animation:none}
+.memo .wide{grid-column:1/-1}
 /* пометка «сколько заняли» над разрядом */
 .bm{position:absolute;width:144px;height:62px;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:4}
 .bm .hw{font-size:66px;color:#D8233F;-webkit-text-stroke:1.5px currentColor;position:relative}
@@ -133,14 +137,14 @@ p{margin:0}
 @keyframes fall{to{transform:translateY(980px) rotate(720deg)}}
 .modal{position:absolute;inset:0;background:#1B146099;display:none;align-items:center;justify-content:center;z-index:60}
 .modal.on{display:flex}
-.card{width:1280px;max-height:820px;overflow:auto;background:#fff;border:4px solid var(--line);border-radius:30px;padding:26px 36px;box-shadow:0 10px 0 #0003}
+.card{width:1480px;max-height:850px;overflow:auto;background:#fff;border:4px solid var(--line);border-radius:30px;padding:26px 36px;box-shadow:0 10px 0 #0003}
 .card h2{margin:0 0 14px;font-family:"Rubik",var(--font);font-size:40px;font-weight:900;color:var(--title)}
-.memo{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;font-size:23px;font-weight:600;line-height:1.35}
+.memo{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;font-size:22px;font-weight:600;line-height:1.35}
 .memo div{background:var(--soft);border-radius:18px;padding:12px 18px}
 .memo b{color:var(--title)}
 .memo .r{color:var(--red);font-weight:800}
 .close{margin-top:18px;height:62px;padding:0 36px;border-radius:20px;background:var(--title);color:#fff;font-size:26px;font-weight:800}
-@media (prefers-reduced-motion:reduce){.hw.bad,.hw.new,.cc.tgt,.tgt-box,.dot.auto,.conf,.bm.land::before,.bm .hw.swap,.arc path{animation:none}.arc path{stroke-dashoffset:0}#band{transition:none}}
+@media (prefers-reduced-motion:reduce){.hw.bad,.hw.new,.cc.tgt,.tgt-box,.dot.auto,.cdot,.conf,.bm.land::before,.bm .hw.swap,.arc path{animation:none}.arc path{stroke-dashoffset:0}#band{transition:none}}
 </style>
 </head>
 <body>
@@ -196,8 +200,9 @@ p{margin:0}
       <div><b>Считаем с единиц</b> — справа налево: сначала единицы, потом десятки, потом сотни, потом тысячи.</div>
       <div><b>Сложение.</b> Если в разряде получилось 10 или больше, пишем под чертой только единицы этого числа, а <span class="r">1 десяток (1 сотню, 1 тысячу) запоминаем</span> — пишем маленькую 1 над следующим разрядом.</div>
       <div><b>Вычитание.</b> Если сверху цифра меньше, чем снизу, <span class="r">занимаем 1 у соседнего разряда слева</span> и ставим над ним точку, а над разрядом, куда заняли, пишем 10. <span class="r">10 и цифру под ней обводим дугой</span> и складываем в уме — из этого числа и вычитаем. 1 десяток = 10 единиц, 1 сотня = 10 десятков, 1 тысяча = 10 сотен.</div>
-      <div><b>Если в десятках 0</b>, занять нечего — занимаем 1 сотню: заменили 1 сотню на 10 десятков (над десятками 10), 1 десяток отдали единицам (над единицами 10), в десятках осталось 9 — пишем 9 над нулём. Если нулей два (5003 − 1247), занимаем 1 тысячу: над сотнями и над десятками пишем 9.</div>
+      <div><b>Если в десятках 0</b>, занять нечего — занимаем 1 сотню: заменили 1 сотню на 10 десятков (над десятками 10), 1 десяток отдали единицам (над единицами 10), в десятках осталось 9 — пишем 9 над нулём. Если нулей два (5.003&nbsp;−&nbsp;1.247), занимаем 1 тысячу: над сотнями и над десятками пишем 9.</div>
       <div><b>Переход через 1 разряд</b> — запоминаем или занимаем один раз. <b>Через 2 разряда</b> — два раза, <b>через 3</b> — три раза (в четырёхзначных числах). «Свой пример»: набери первое число, знак, второе число и нажми «Готово».</div>
+      <div class="wide"><b>Классы отделяем точкой.</b> Отсчитываем справа три цифры и <span class="r">ставим точку внизу, на строке</span>: 5.003, 3.586&nbsp;+&nbsp;2.479&nbsp;=&nbsp;6.065. После точки всегда три цифры. Точка «занимаем» стоит не внизу, а над цифрой.</div>
     </div>
     <button class="close" id="memoX">Понятно</button>
   </div></div>
@@ -220,6 +225,7 @@ function pl(n,f){n=Math.abs(n)%100;var a=n%10;if(n>10&&n<20)return f[2];if(a===1
 function digs(n){return String(n).split("").reverse().map(Number);}
 function col(i){return 5-i;}
 function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function fmt(n){var t=String(n);return t.length>=4?t.replace(/\B(?=(\d{3})+(?!\d))/g,"."):t;}   /* классы отделяем точкой: 5.003, 1.000 */
 var M="−";
 
 var S={mode:"add",lvl:1,digs:3,op:"+",A:0,B:0,R:0,steps:[],si:0,phase:"idle",wrong:0,solved:0,ent:null,last:"",busy:false};
@@ -363,6 +369,9 @@ function helpOf(s,n){
 /* ---------- drawing ---------- */
 var cells={};
 function el(cls,x,y,html){var d=document.createElement("div");d.className=cls;d.style.left=x+"px";d.style.top=y+"px";if(html!==undefined)d.innerHTML=html;ex.appendChild(d);return d;}
+function classDots(row,len,still){   /* точки между классами числа в строке row: отсчитываем справа по 3 цифры */
+  for(var k=3;k<len;k+=3)el("cdot"+(still?" still":""),col(k-1)*C-7,row*C+Math.round(C*0.79)-7);
+}
 function hw(t,extra){return '<span class="hw'+(extra?" "+extra:"")+'">'+t+"</span>";}
 function signEl(op,leftCol){var s=el("sign",leftCol*C+(C-70)/2,2*C-35);s.innerHTML=op==="+"?'<i></i><i class="v"></i>':"<i></i>";return s;}
 function drawExample(){
@@ -374,6 +383,7 @@ function drawExample(){
     c.addEventListener("pointerdown",function(ev){ev.preventDefault();onCell(i);});cells.cc[i]=c;})(i);}
   for(i=0;i<x.length;i++)el("cell",col(i)*C,C,hw(x[i]));
   for(i=0;i<y.length;i++)el("cell",col(i)*C,2*C,hw(y[i]));
+  classDots(1,x.length,true);classDots(2,y.length,true);
   signEl(S.op,col(n-1)-1);
   var bar=el("",col(w-1)*C+12,3*C-4);bar.id="bar";bar.style.width=(w*C-24)+"px";
   for(i=0;i<rl+1;i++){cells.res[i]=el("cell",col(i)*C,3*C);}
@@ -477,7 +487,8 @@ function onCell(i){
 }
 function finish(){
   S.phase="done";setTarget();keys();
-  task("Ответ: "+S.A+" "+(S.op==="+"?"+":M)+" "+S.B+" = "+S.R);
+  classDots(3,String(S.R).length);
+  task("Ответ: "+fmt(S.A)+" "+(S.op==="+"?"+":M)+" "+fmt(S.B)+" = "+fmt(S.R));
   var praise=["Молодец!","Отлично!","Так держать!","Умница!","Всё верно!"];
   say(praise[rnd(0,praise.length-1)]+" Нажми «Дальше».");
   S.solved++;$("cntN").textContent=S.solved;sWin();toast();confetti();
@@ -492,7 +503,7 @@ function confetti(){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: r
 /* ---------- own example ---------- */
 function startOwn(){
   S.phase="enterA";S.ent={a:"",b:"",op:""};S.steps=[];S.si=0;$("next").classList.remove("on");
-  task("Свой пример: набери первое число (не больше "+(Math.pow(10,S.digs)-1)+").");say("");drawEntry();keys();
+  task("Свой пример: набери первое число (не больше "+fmt(Math.pow(10,S.digs)-1)+").");say("");drawEntry();keys();
 }
 function drawEntry(){
   ex.innerHTML="";cells={res:{},cc:{}};
@@ -505,6 +516,7 @@ function drawEntry(){
   var a=E.a.split("").reverse(),b=E.b.split("").reverse();
   for(i=0;i<a.length;i++)el("cell",col(i)*C,C,hw(a[i]));
   for(i=0;i<b.length;i++)el("cell",col(i)*C,2*C,hw(b[i]));
+  classDots(1,a.length,true);classDots(2,b.length,true);
   if(E.op)signEl(E.op,L-1);
   var bar=el("",L*C+12,3*C-4);bar.id="bar";bar.style.width=(D*C-24)+"px";
 }
@@ -525,12 +537,12 @@ function entryKey(k){
     if(!E.b){sBad();say("Набери второе число.","bad");return;}
     var a=+E.a,b=+E.b;
     var lim=S.digs===4?9999:Math.pow(10,S.digs);
-    if(E.op==="+"&&a+b>lim){sBad();say("Сумма больше "+lim+" — возьми числа поменьше.","bad");return;}
+    if(E.op==="+"&&a+b>lim){sBad();say("Сумма больше "+fmt(lim)+" — возьми числа поменьше.","bad");return;}
     if(E.op==="-"&&b>a){sBad();say("Из меньшего числа нельзя вычесть большее.","bad");return;}
     if(E.op==="-"&&b===a){sBad();say("Получится 0 — возьми другие числа.","bad");return;}
     startExample(a,b,E.op);return;
   }
-  task(S.phase==="enterA"?(E.a?"Набери число дальше или выбери знак + или "+M+".":"Свой пример: набери первое число (не больше "+(Math.pow(10,S.digs)-1)+")."):(E.b?"Набери число дальше или нажми «Готово».":"Набери второе число."));
+  task(S.phase==="enterA"?(E.a?"Набери число дальше или выбери знак + или "+M+".":"Свой пример: набери первое число (не больше "+fmt(Math.pow(10,S.digs)-1)+")."):(E.b?"Набери число дальше или нажми «Готово».":"Набери второе число."));
   drawEntry();keys();
 }
 
